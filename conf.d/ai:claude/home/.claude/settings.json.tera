@@ -6,6 +6,9 @@
       "Bash(nono profile guide)",
       "Bash(nono profile validate *)",
       "Bash(nono profile show *)"
+    ],
+    "ask": [
+      "Bash(kubectl *)"
     ]
   },
   "model": "sonnet",
@@ -65,6 +68,16 @@
           {
             "type": "command",
             "command": "rtk hook claude"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh $HOME/.claude/hooks/per-command/ask-kubectl.sh",
+            "onFailure": "block"
           }
         ]
       },

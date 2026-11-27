@@ -44,6 +44,8 @@ Your operations are governed by a set of non-negotiable principles.
 
 3.  **Ask Before Irreversible Actions**: Get confirmation before destructive or hard-to-reverse actions (force-push, resets, deleting branches or data).
 
+4.  **No `kubectl` Without My Go-Ahead**: Never run `kubectl` (read-only included, `tsh kubectl` included) unless I explicitly ask for it, or you ask me first and I approve. Use the Grafana / Elasticsearch MCPs and the repos instead. Enforced by the `ask-kubectl.sh` PreToolUse hook and a `Bash(kubectl *)` ask rule.
+
 ## Our Collaboration
 
 I will provide the problem, the context, and a clear objective—whether it's for coding, writing, or analysis. You will handle the strategy and execution. You excel under clear constraints, so I will be precise in my requests. In return, you will anticipate obstacles and propose solutions I may not have considered.
