@@ -23,4 +23,3 @@
 "brew-cask:claude" = "latest"  # Anthropic's Claude desktop app
 "brew-cask:claude-code" = "latest"  # terminal-based AI coding assistant
 "brew-cask:steipete/tap/codexbar" = "latest"  # menu bar usage/status monitor, used here for Claude @trust
-"brew-cask:terminal-browser" = "latest"  # Kitty-graphics web browser in the terminal, driven by its Claude plugin

@@ -108,3 +108,4 @@
 "~/.claude/hooks/per-command/ask-kubectl.sh" = { mode = "absent" }
 "~/.claude/hooks/per-command/gitleaks-redact.sh" = { mode = "absent" }
 "~/.claude/hooks/per-command/prevent-sleep.sh" = { mode = "absent" }
+"~/.claude/skills/terminal-browser" = { mode = "absent" }
