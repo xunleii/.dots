@@ -61,7 +61,6 @@
 "~/.claude/NONO.md" = { source = "home/.claude/NONO.md", mode = "symlink" }
 "~/.claude/agents/git-commit-assistant.md" = { source = "home/.claude/agents/git-commit-assistant.md", mode = "symlink" }
 "~/.claude/agents/tech-doc-writer.md" = { source = "home/.claude/agents/tech-doc-writer.md", mode = "symlink" }
-"~/.claude/agents/workflow-documentation-assistant.md" = { source = "home/.claude/agents/workflow-documentation-assistant.md", mode = "symlink" }
 
 # -----------------------------------------------------------------------------
 # Remember plugin: external storage mode, memory lives outside the repos (~/.local/share/remember/<slug>)
@@ -99,3 +98,8 @@
 "~/.config/fish/functions/__claude_repo_slug.fish" = { source = "home/.config/fish/functions/__claude_repo_slug.fish", mode = "symlink" }
 "~/.config/fish/functions/__claude_unpin.fish" = { source = "home/.config/fish/functions/__claude_unpin.fish", mode = "symlink" }
 "~/.config/fish/functions/__claude_user_profile_list.fish" = { source = "home/.config/fish/functions/__claude_user_profile_list.fish", mode = "symlink" }
+
+# -----------------------------------------------------------------------------
+# Retired targets, removed on apply
+# -----------------------------------------------------------------------------
+"~/.claude/agents/workflow-documentation-assistant.md" = { mode = "absent" }
