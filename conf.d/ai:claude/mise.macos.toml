@@ -24,13 +24,3 @@
 "brew-cask:claude-code" = "latest"  # terminal-based AI coding assistant
 "brew-cask:steipete/tap/codexbar" = "latest"  # menu bar usage/status monitor, used here for Claude @trust
 "brew-cask:terminal-browser" = "latest"  # Kitty-graphics web browser in the terminal, driven by its Claude plugin
-
-# =============================================================================
-# Dotfiles
-# =============================================================================
-# Files deployed into $HOME. `symlink` points back into this repo (edit here, nothing to
-# re-apply), `template` renders a *.tera file, `absent` removes a retired file.
-
-[dotfiles]
-"~/.claude/hooks/per-command/allow-sleep.sh" = { source = "home/.claude/hooks/per-command/allow-sleep.sh", mode = "symlink" }
-"~/.claude/hooks/per-command/prevent-sleep.sh" = { source = "home/.claude/hooks/per-command/prevent-sleep.sh", mode = "symlink" }

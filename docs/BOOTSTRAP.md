@@ -28,7 +28,7 @@ gone. Everything below is what to know when editing the setup.
 Every config file carries the dots banner and a header explaining its role and documenting its sections.
 Every `[dotfiles]` entry points into its own `home/` (module), or `scripts/` for `dots-banner`.
 Modes: `symlink` for a file, `template` for `*.tera` (rendered and copied:
-gitconfig, allowed_signers, claude `settings.json`, fish `40-environment` and
+gitconfig, allowed_signers, fish `40-environment` and
 `80-secretive-ssh`), `absent` to delete a retired target. `symlink-each` only
 where a module owns the whole directory (nono profiles, atuin, ghostty,
 lazygit). The shared `~/.config/fish/functions` and `completions` dirs are
@@ -50,7 +50,7 @@ keep `| default(value="")` as a safety net (a profile is always active).
 | `fish` | shell, prompt, atuin, fisher, completions; macOS: `conf.d/05-gnu-userland.fish`; Linux: fish itself as a tool (`mise.linux.toml`) |
 | `git` | gitconfig, signing, lazygit, `__git_remote_slug`, `clone`, tool `czg` |
 | `ssh` | ssh files, `bw*` functions, `ssh-import-key`; macOS: `80-secretive-ssh.fish`, casks Bitwarden and Secretive |
-| `ai:claude` | `~/.claude`, nono profiles, `nono` / `clawd` / `claude` functions and completions, tools claude-swap, plannotator; macOS: `allow-sleep` / `prevent-sleep` hooks (`settings.json.tera` registers them only when `os() == "macos"`) |
+| `ai:claude` | `~/.claude`, nono profiles, `nono` / `clawd` / `claude` functions and completions, tools claude-swap, plannotator; `settings.shared.json`, merged into `~/.claude/settings.json` (`merge = true`: only the listed keys are ours, arrays are replaced whole, removed keys stay in the live file; nothing work-related goes there); hooks (rtk, gitleaks, no-sleep) live in the `dots-hooks` skills-directory plugin, not in the settings |
 | `ai:orca` | macOS only: the Orca cask (agent IDE, tap `stablyai/orca`). Settings are not symlinked: Orca keeps them in a SQLite store (`~/Library/Application Support/orca/profiles/<profile>/profile-state.db`), so an allowlisted subset is exported to `orca-settings.json` by `dots:orca:export` and applied by `dots:orca:import` (`orca-settings.py`; refuses while Orca runs, backs up to `~/.local/state/dots-orca/`); `dots:sync` reports when they differ; its agent skills are kept in step by `orca skills update`; ships two Little Snitch lists in `little-snitch/`: `orca.lsrules` (home: GitHub, orca.dev and the connector/login/share hosts allowed) and `orca-hardened.lsrules` (radiofrance: same, but `connector.orca.dev`, `login.onorca.dev` and `share.onorca.dev` denied, i.e. no remote access to an agent); both deny all inbound and every other outbound connection of `Orca` and `Orca Helper`, and do not cover child processes (terminals, `gh`, `git`: a process-pair rule with parents `Orca` and `Orca Agents` is to be created by hand in Little Snitch) |
 | `dev` | ghostty, zed, `kubectl.fish` completion (vendored), dev CLIs (`jqp`, `crane`, `doggo`, `rage`), cmake, neovim |
 | `container:orbstack` | macOS only: the OrbStack cask (runtime + docker CLI) and its Little Snitch rule list `little-snitch/orbstack.lsrules` (denies OrbStack's own processes any traffic to `orbstack.dev` and `sentry.io`) |
@@ -224,7 +224,7 @@ needed here.
 - `[vars]` only accepts scalars: `spaces` is a space-separated string, split in the template.
 - Tests with arguments (`is starting_with(...)`) fail to parse. Use
   `| truncate(length=N, end="") == "..."`.
-- A literal `{` directly before `{%` needs `{{ "{" }}` (see `settings.json.tera`).
+- A literal `{` directly before `{%` needs `{{ "{" }}`.
 - `exec()` may run on status checks too: keep commands cheap.
 - `mise dot apply --dry-run` skips template rendering, so it won't catch template errors.
 

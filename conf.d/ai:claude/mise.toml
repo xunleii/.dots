@@ -54,7 +54,9 @@
 # -----------------------------------------------------------------------------
 # Claude Code: settings, instructions and agents
 # -----------------------------------------------------------------------------
-"~/.claude/settings.json" = { source = "home/.claude/settings.json.tera", mode = "template", permissions = "0600" }
+# Only the keys listed in the source are ours: Claude Code and Orca keep writing the rest.
+# Arrays are replaced as a whole.
+"~/.claude/settings.json/shared" = { source = "home/.claude/settings.shared.json", merge = true, permissions = "0600" }
 "~/.claude/CLAUDE.md" = { source = "home/.claude/CLAUDE.md", mode = "symlink" }
 "~/.claude/SOUL.md" = { source = "home/.claude/SOUL.md", mode = "symlink" }
 "~/.claude/RTK.md" = { source = "home/.claude/RTK.md", mode = "symlink" }
@@ -70,8 +72,7 @@
 # -----------------------------------------------------------------------------
 # Claude Code: hooks and skills
 # -----------------------------------------------------------------------------
-"~/.claude/hooks/per-command/gitleaks-redact.sh" = { source = "home/.claude/hooks/per-command/gitleaks-redact.sh", mode = "symlink" }
-"~/.claude/hooks/per-command/ask-kubectl.sh" = { source = "home/.claude/hooks/per-command/ask-kubectl.sh", mode = "symlink" }
+"~/.claude/skills/dots-hooks" = { source = "home/.claude/skills/dots-hooks", mode = "symlink" }
 "~/.claude/skills/croisade" = { source = "home/.claude/skills/croisade", mode = "symlink" }
 "~/.claude/skills/plannotator" = { source = "home/.claude/skills/plannotator", mode = "symlink" }
 "~/.claude/skills/plannotator-annotate" = { source = "home/.claude/skills/plannotator-annotate", mode = "symlink" }
@@ -103,3 +104,7 @@
 # Retired targets, removed on apply
 # -----------------------------------------------------------------------------
 "~/.claude/agents/workflow-documentation-assistant.md" = { mode = "absent" }
+"~/.claude/hooks/per-command/allow-sleep.sh" = { mode = "absent" }
+"~/.claude/hooks/per-command/ask-kubectl.sh" = { mode = "absent" }
+"~/.claude/hooks/per-command/gitleaks-redact.sh" = { mode = "absent" }
+"~/.claude/hooks/per-command/prevent-sleep.sh" = { mode = "absent" }
