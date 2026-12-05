@@ -1,5 +1,5 @@
 {
   "name": "dots-hooks",
   "version": "1.0.0",
-  "description": "Personal hooks from the dotfiles: rtk rewrite, gitleaks redaction, no sleep while Claude works"
+  "description": "Personal hooks from the dotfiles: gitleaks redaction, no sleep while Claude works"
 }

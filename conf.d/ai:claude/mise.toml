@@ -41,7 +41,6 @@
 "brew:llmfit" = "latest"  # check what LLMs fit your hardware
 "brew:memex" = "latest"  # indexes and searches past agent sessions (CLI + MCP server, memex-search skill)
 "brew:nono" = "latest"  # sandboxes `claude` (see 50-aliases.fish) — kernel-level tool isolation
-"brew:rtk" = "latest"  # CLI proxy, trims noisy command output before it hits context
 "brew:gitleaks" = "latest"  # secret scanner, used by Claude Code's secret-redactor hook
 
 # =============================================================================
@@ -59,7 +58,6 @@
 "~/.claude/settings.json/shared" = { source = "home/.claude/settings.shared.json", merge = true, permissions = "0600" }
 "~/.claude/CLAUDE.md" = { source = "home/.claude/CLAUDE.md", mode = "symlink" }
 "~/.claude/SOUL.md" = { source = "home/.claude/SOUL.md", mode = "symlink" }
-"~/.claude/RTK.md" = { source = "home/.claude/RTK.md", mode = "symlink" }
 "~/.claude/NONO.md" = { source = "home/.claude/NONO.md", mode = "symlink" }
 "~/.claude/agents/git-commit-assistant.md" = { source = "home/.claude/agents/git-commit-assistant.md", mode = "symlink" }
 "~/.claude/agents/tech-doc-writer.md" = { source = "home/.claude/agents/tech-doc-writer.md", mode = "symlink" }

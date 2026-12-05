@@ -14,6 +14,5 @@
 
 5.  **Superpowers Only On Request**: Never invoke a `superpowers:*` skill unless I ask for it. This overrides the `using-superpowers` rule that makes skill invocation mandatory.
 
-@RTK.md
 @NONO.md
 @SOUL.md

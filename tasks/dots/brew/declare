@@ -49,7 +49,7 @@ out=$(mktemp)
 export prompt out
 gum spin --spinner dot --spinner.foreground 141 --title "Claude is working..." -- sh -c \
   'claude -p "$prompt" --model haiku --permission-mode acceptEdits \
-    --allowedTools Read Edit "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(rtk git:*)" > "$out"' \
+    --allowedTools Read Edit "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git diff:*)" > "$out"' \
   || { rm -f "$out"; ui_fail "claude failed"; }
 reply=$(cat "$out")
 rm -f "$out"
