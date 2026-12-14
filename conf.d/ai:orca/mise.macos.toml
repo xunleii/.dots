@@ -24,3 +24,19 @@
 # lives in orca-settings.json: `mise run dots:orca:export` writes it, `mise run dots:orca:import` applies it (Orca
 # closed), and `dots:sync` reports when this Mac differs. Its agent skills (~/.agents/skills/orca-*) follow the app
 # version through `orca skills update`.
+
+# =============================================================================
+# Dotfiles
+# =============================================================================
+# Floating-window coordinator: Orca opens its floating window in ~/.orca/floating (floatingTerminalCwd in
+# orca-settings.json), so Claude Code loads this CLAUDE.md and settings there. The settings enable the
+# coordinator plugin (local marketplace claude-marketplace/, declared and disabled in ~/.claude/settings.json
+# by the settings.orca.json merge below, so it only loads there), which carries the coordinator:daily-retro skill. The retro's data
+# (~/.orca/floating/retro: lessons, handoff, topic notes) is work content and stays local, unversioned.
+
+[dotfiles]
+"~/.orca/floating/CLAUDE.md" = { source = "home/.orca/floating/CLAUDE.md", mode = "symlink" }
+"~/.claude/settings.json/orca" = { source = "home/.claude/settings.orca.json", merge = true, template = "tera", permissions = "0600" }
+"~/.orca/floating/.claude/settings.json" = { source = "home/.orca/floating/.claude/settings.json", mode = "symlink" }
+# Retired: the retro skill moved into the coordinator plugin.
+"~/.orca/floating/.claude/skills/retro" = { mode = "absent" }

@@ -33,7 +33,7 @@
   "experimentalOrchestrationPanel": false,
   "experimentalPet": false,
   "experimentalTerminalAttention": false,
-  "floatingTerminalCwd": "~",
+  "floatingTerminalCwd": "~/.orca/floating",
   "floatingTerminalEnabled": true,
   "floatingTerminalTriggerLocation": "floating-button",
   "keepComputerAwakeWhileAgentsRun": false,

@@ -1,0 +1,12 @@
+{
+  "name": "dots",
+  "description": "Claude Code plugins shipped with the .dots repo",
+  "owner": { "name": "xunleii" },
+  "plugins": [
+    {
+      "name": "coordinator",
+      "source": "./plugins/coordinator",
+      "description": "Orca floating-window coordinator: daily retro, memory and self-improvement proposals"
+    }
+  ]
+}

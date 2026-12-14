@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(glab mr create:*)",
+      "Bash(glab mr update:*)",
+      "Bash(glab mr merge:*)",
+      "mcp__claude_ai_Gitlab__save_merge_request",
+      "mcp__claude_ai_Gitlab__accept_merge_request",
+      "mcp__claude_ai_Gitlab__add_commit"
+    ]
+  },
+  "enabledPlugins": {
+    "coordinator@dots": true
+  }
+}

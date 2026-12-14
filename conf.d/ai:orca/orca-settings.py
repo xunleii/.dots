@@ -77,10 +77,22 @@ def db_settings(db):
     return json.loads(row[0])
 
 
+HOME = str(Path.home())
+
+
+def to_repo(v):
+    """Home-relative paths go to the repo as ~/..., so one JSON fits every machine."""
+    return "~" + v[len(HOME):] if isinstance(v, str) and (v == HOME or v.startswith(HOME + "/")) else v
+
+
+def from_repo(v):
+    return HOME + v[1:] if isinstance(v, str) and (v == "~" or v.startswith("~/")) else v
+
+
 def repo_settings():
     if not JSON_PATH.exists():
         die(f"no {JSON_PATH.name} yet: run dots:orca:export first")
-    return json.loads(JSON_PATH.read_text())
+    return {k: from_repo(v) for k, v in json.loads(JSON_PATH.read_text()).items()}
 
 
 def diff(db_values, wanted):
@@ -96,7 +108,7 @@ def orca_running():
 
 def export():
     values = db_settings(connect(readonly=True))
-    out = {k: values[k] for k in sorted(values) if portable(k)}
+    out = {k: to_repo(values[k]) for k in sorted(values) if portable(k)}
     JSON_PATH.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print("\n".join(out))
 
