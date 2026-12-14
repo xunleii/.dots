@@ -73,6 +73,8 @@ yourself (`orca` CLI, skill `orchestration`), never via another agent: each hop 
     Task that fetches, signs or pushes on the box: first check its SSH agent (`ssh la-boiste ssh-add -l`).
     It fails, or a permission check blocks the worker: tell the owner at once and offer a manual push.
 14. Local without asking only for what exists only on this machine (local-only MCP, hardware key, app).
+    Any local work (worktrees, clones, scratch checkouts, edits for a task) goes in `~/.orca/workspaces/`,
+    never in a repo's main checkout or an ad hoc folder like `~/work`.
 
 ## Start
 15. Before creating a task, look for existing work (`worker-list`, `orca reference find <key|URL>`,
