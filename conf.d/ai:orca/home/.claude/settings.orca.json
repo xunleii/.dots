@@ -1,6 +1,6 @@
 {
-  "enabledPlugins": { "coordinator@dots": false },
+  "enabledPlugins": { "coordinator@orca": false },
   "extraKnownMarketplaces": {
-    "dots": { "source": { "source": "directory", "path": "{{ env.HOME }}/.config/mise/conf.d/ai:orca/claude-marketplace" } }
+    "orca": { "source": { "source": "directory", "path": "{{ env.HOME }}/.config/mise/conf.d/ai:orca/claude-marketplace" } }
   }
 }

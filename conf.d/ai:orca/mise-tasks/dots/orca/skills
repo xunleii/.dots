@@ -1,0 +1,34 @@
+#!/bin/sh
+#MISE description="Install the selected Orca agent skills (the copy this Orca build ships) for the detected agents"
+#MISE tools={gum="latest"}  # coloured output through scripts/ui.sh (plain text without it)
+#MISE raw=true
+#MISE quiet=true
+#
+# dots:orca:skills -- install the Orca skills this setup uses, nothing else.
+#
+# Runs as the post-dotfiles hook (conf.d/ai:orca/mise.macos.toml) and by hand: mise run dots:orca:skills
+#
+# The skills are not vendored here: each copy matches one Orca build, so `orca skills install` writes the
+# one the installed app ships into ~/.agents/skills and links it into each detected agent (~/.claude/skills).
+# Safe to repeat: unchanged skills are left alone. DROPPED skills (Orca can install them, this setup does not
+# want them) are deleted from ~/.agents/skills with their agent links; `mode = "absent"` cannot remove a
+# directory. orca-chat-visuals is dropped too: Orca passes it to native chats itself (orca-native-chat plugin,
+# --plugin-dir), and it does nothing anywhere else.
+
+. "${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/ui.sh"
+
+SKILLS="orca-cli orchestration orca-jira orca-linear orca-per-workspace-env orca-plugin-authoring"
+DROPPED="orca-computer-use orca-emulator orca-emulator-android orca-chat-visuals"
+orca=/Applications/Orca.app/Contents/Resources/bin/orca
+
+[ -x "$orca" ] || { ui_hint "Orca not installed yet, skills skipped (run mise run dots:orca:skills later)"; exit 0; }
+ui_step "installing Orca skills: $SKILLS"
+set --
+for s in $SKILLS; do set -- "$@" --skill "$s"; done
+"$orca" skills install "$@" >/dev/null || ui_fail "orca skills install failed, rerun it by hand to see why"
+ui_ok "Orca skills installed"
+for s in $DROPPED; do
+    [ -e "$HOME/.agents/skills/$s" ] || [ -L "$HOME/.claude/skills/$s" ] || continue
+    rm -rf "$HOME/.agents/skills/$s" "$HOME/.claude/skills/$s"
+    ui_ok "removed dropped Orca skill $s"
+done

@@ -12,6 +12,6 @@
     ]
   },
   "enabledPlugins": {
-    "coordinator@dots": true
+    "coordinator@orca": true
   }
 }

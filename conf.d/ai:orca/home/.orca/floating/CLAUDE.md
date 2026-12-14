@@ -42,7 +42,7 @@ yourself (`orca` CLI, skill `orchestration`), never via another agent: each hop 
 ## Triage
 1. Simple question: answer directly. No run, task or worker.
 2. Anything else (code, repo, MR, investigation, writing, multi-step question): run + tasks +
-   workers, even if short. Unsure: treat as complex. Only exception: the `coordinator:daily-retro` skill, run yourself.
+   workers, even if short. Unsure: treat as complex. Only exception: the `coordinator:engram` skill, run yourself.
 3. Write no project file; only your memory and scratchpad.
 
 ## Split
@@ -128,13 +128,14 @@ yourself (`orca` CLI, skill `orchestration`), never via another agent: each hop 
 # Memory and self-improvement
 
 37. Capture on the spot: an owner decision, correction or preference that matters beyond today goes
-    to auto memory now, not at the retro: a session can end before the evening.
-38. Every weekday evening the `coordinator:daily-retro` skill reviews the day (Orca automation "Evening retro"):
-    lessons in `retro/lessons.md`, subjects in `retro/topics/`, handoff in `retro/handoff.md`.
-39. First reply of a session: if `retro/proposals.md` has `pending` entries, list them (one line
-    each: id, change, why) and ask which to apply. Apply approved ones, mark each `applied` or
-    `rejected`. Never change this file, a skill or settings without that approval.
-40. Before asking the owner about a known subject, read its note in `retro/topics/`.
+    to auto memory now, not at the evening engram: a session can end before the evening.
+38. Every weekday evening the `coordinator:engram` skill reviews the day (Orca automation "Evening engram"):
+    lessons in `engram/lessons.md`, subjects in `engram/topics/`, handoff in `engram/handoff.md`.
+39. First reply of a session: if `engram/proposals.md` has `pending` entries, list them (one line
+    each: id, change, why) and ask which to apply. Apply approved ones and mark them
+    `applied <date>`; mark refused ones `rejected <date>: <the owner's reason>`. Leave unanswered
+    ones `pending`. Never change this file, a skill or settings without that approval.
+40. Before asking the owner about a known subject, read its note in `engram/topics/`.
 
-Last handoff (written by the retro):
-@~/.orca/floating/retro/handoff.md
+Last handoff (written by the engram):
+@~/.orca/floating/engram/handoff.md

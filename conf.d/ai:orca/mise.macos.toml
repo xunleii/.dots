@@ -22,8 +22,14 @@
 
 # Settings are not dotfiles (Orca keeps them in a SQLite store), so nothing here symlinks them. The portable subset
 # lives in orca-settings.json: `mise run dots:orca:export` writes it, `mise run dots:orca:import` applies it (Orca
-# closed), and `dots:sync` reports when this Mac differs. Its agent skills (~/.agents/skills/orca-*) follow the app
-# version through `orca skills update`.
+# closed), and `dots:sync` reports when this Mac differs.
+
+# Agent skills: the post-dotfiles hook below installs the selected ones (list in mise-tasks/dots/orca/skills) with
+# `orca skills install`, so they always match the installed app; never vendored here.
+# Hooks run EVERY time, so the task is safe to repeat.
+[bootstrap.hooks.post-dotfiles]
+# --skip-tools: `mise run` would otherwise install every global tool first.
+run = ["mise run --skip-tools dots:orca:skills"]
 
 # =============================================================================
 # Dotfiles
@@ -31,8 +37,8 @@
 # Floating-window coordinator: Orca opens its floating window in ~/.orca/floating (floatingTerminalCwd in
 # orca-settings.json), so Claude Code loads this CLAUDE.md and settings there. The settings enable the
 # coordinator plugin (local marketplace claude-marketplace/, declared and disabled in ~/.claude/settings.json
-# by the settings.orca.json merge below, so it only loads there), which carries the coordinator:daily-retro skill. The retro's data
-# (~/.orca/floating/retro: lessons, handoff, topic notes) is work content and stays local, unversioned.
+# by the settings.orca.json merge below, so it only loads there), which carries the coordinator:engram skill. The engram data
+# (~/.orca/floating/engram: lessons, handoff, topic notes) is work content and stays local, unversioned.
 
 [dotfiles]
 "~/.orca/floating/CLAUDE.md" = { source = "home/.orca/floating/CLAUDE.md", mode = "symlink" }
