@@ -608,16 +608,6 @@
 				"model":           "gpt-5-mini",
 				"enable_thinking": false,
 			},
-			{
-				"provider":        "lmstudio",
-				"model":           "google/gemma-4-26b-a4b",
-				"enable_thinking": false,
-			},
-			{
-				"provider":        "lmstudio",
-				"model":           "qwen/qwen3-30b-a3b-2507",
-				"enable_thinking": false,
-			},
 		],
 		"inline_assistant_model": {
 			"provider":        "copilot_chat",
@@ -1370,9 +1360,6 @@
 		},
 		"openai": {
 			"api_url": "https://api.openai.com/v1",
-		},
-		"lmstudio": {
-			"api_url": "http://localhost:1234/api/v0",
 		},
 		"deepseek": {
 			"api_url": "https://api.deepseek.com",
