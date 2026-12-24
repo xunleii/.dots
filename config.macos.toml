@@ -36,6 +36,7 @@ run = ["mise run --skip-tools dots:check:volumes"]
 "brew:gawk" = "latest"  # GNU awk
 "brew:gnu-sed" = "latest"  # GNU sed
 "brew:grep" = "latest"  # GNU grep/egrep/fgrep
+"brew:macmon" = "latest"  # sudoless Apple Silicon performance monitor
 
 # -----------------------------------------------------------------------------
 # Desktop utilities
@@ -51,6 +52,7 @@ run = ["mise run --skip-tools dots:check:volumes"]
 "brew-cask:slack" = "latest"  # team chat
 "brew-cask:tailscale-app" = "latest"  # WireGuard-based mesh VPN
 "brew-cask:zen" = "latest"  # Gecko-based browser
+"brew-cask:google-chrome" = "latest"  # Chromium-based browser
 
 # -----------------------------------------------------------------------------
 # Notes and media
