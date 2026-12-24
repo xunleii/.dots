@@ -202,7 +202,6 @@ purpose since it ends up in every commit.
 | `run_onchange_*` | tasks wired as bootstrap hooks. They run every time, so they must be idempotent: `dots:fish:plugins` checksums `fish_plugins` |
 | `.chezmoiexternal` | mise tools (`usage`, in `config.toml`) + vendored `kubectl.fish` dotfile (dev module); mise itself comes from <https://mise.run> |
 | `.chezmoiremove` | `{ mode = "absent" }` entries in `[dotfiles]` |
-| `create_` | no equivalent needed: `SOUL.md` (English) is a normal symlinked dotfile (`conf.d/ai:claude/home/.claude/SOUL.md`) |
 | `dot_Brewfile.tmpl` | `[bootstrap.packages]` (base + modules). Pruning is manual, like `brew bundle cleanup --force`: `mise bootstrap packages prune` (preview: `--dry-run`); bootstrap never runs it |
 
 ## chezmoi cheat sheet

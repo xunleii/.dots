@@ -56,7 +56,6 @@
 # Arrays are replaced as a whole.
 "~/.claude/settings.json/shared" = { source = "home/.claude/settings.shared.json", merge = true, permissions = "0600" }
 "~/.claude/CLAUDE.md" = { source = "home/.claude/CLAUDE.md", mode = "symlink" }
-"~/.claude/SOUL.md" = { source = "home/.claude/SOUL.md", mode = "symlink" }
 "~/.claude/NONO.md" = { source = "home/.claude/NONO.md", mode = "symlink" }
 "~/.claude/agents/git-commit-assistant.md" = { source = "home/.claude/agents/git-commit-assistant.md", mode = "symlink" }
 "~/.claude/agents/tech-doc-writer.md" = { source = "home/.claude/agents/tech-doc-writer.md", mode = "symlink" }
