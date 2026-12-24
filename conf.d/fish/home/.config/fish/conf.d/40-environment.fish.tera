@@ -21,6 +21,9 @@ set --global --export GIT_EDITOR $EDITOR
 # Both roots are separate volumes. Names come from [vars] in config.toml, so fish
 # and the docs can't drift apart — add a Space there, not here.
 set --global --export RUNTIMES_ROOT {{ vars.runtimes_root | json_encode }}
+# Must be set before config.fish runs `mise activate`: mise reads it at process start, so its own
+# [env] comes too late and PATH would point at ~/.local/share/mise (breaks Homebrew cask evaluation).
+set --global --export MISE_DATA_DIR "$RUNTIMES_ROOT/mise"
 set --global --export SPACES_ROOT {{ vars.spaces_root | json_encode }}
 # Deliberately not exported: fish flattens a list into one colon-joined string
 # on export, and nothing outside fish reads it.
