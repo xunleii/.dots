@@ -1,0 +1,13 @@
+#                                       __
+#                                     /\\ \
+#                                   /\\ \\ \\
+#                                   \// // //
+#                                     \//_/
+#
+#                                   . d o t s
+#                          Module ai:local
+# Local AI: LLMs and agent microVMs run on this machine. Always loaded, every OS.
+# =============================================================================
+
+[bootstrap.packages]
+"brew:llmfit" = "latest"  # check what LLMs fit your hardware

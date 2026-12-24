@@ -1,0 +1,19 @@
+#                                       __
+#                                     /\\ \
+#                                   /\\ \\ \\
+#                                   \// // //
+#                                     \//_/
+#
+#                                   . d o t s
+#                          Module ai:local (macOS only)
+# Local AI: LLMs and agent microVMs run on this machine. Loaded automatically on macOS, on every machine.
+# =============================================================================
+
+# =============================================================================
+# Packages
+# =============================================================================
+# Not pruned automatically: `mise bootstrap packages prune` removes what no loaded file declares.
+
+[bootstrap.packages]
+"brew-cask:ollama-app" = "latest"  # run LLMs locally (menu bar app + `ollama` CLI)
+"brew:superradcompany/tap/microsandbox" = "latest"  # lightweight microVMs for agents
