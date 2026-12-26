@@ -1,0 +1,8 @@
+#!/bin/sh
+#MISE description="Post hook of dots:sync: fisher plugins"
+#MISE depends=["dots:fish:plugins"]
+#MISE hide=true
+#MISE raw=true
+#MISE quiet=true
+
+# Picked up by the dots:*:sync:post-hook wildcard of dots:sync; the work is in dots:fish:plugins.

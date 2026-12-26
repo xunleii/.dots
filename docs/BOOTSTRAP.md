@@ -137,8 +137,16 @@ Caveats:
 2. `[bootstrap.packages]` (Homebrew)
 3. `post-packages`: `dots:persist:profile` (writes `miserc.local.toml` from `-E` if absent), nothing else (no pruning)
 4. `[dotfiles]`
-5. `post-dotfiles` (fish module): `dots:fish:plugins`
+5. `post-dotfiles`: `dots:fish:plugins` (fish), `dots:snitch:subscribe` (little-snitch), `dots:orca:skills` and `dots:orca:plugins` (ai:orca)
 6. tools (`[tools]` of the base config and of each module); no `post-tools` hook
+
+`mise run dots:sync` (pull, diff, apply) ends with `mise run 'dots:*:sync:post-hook'`, one task at a
+time, a failure not stopping the others. A module joins by shipping
+`conf.d/<name>/mise-tasks/dots/<area>/sync/post-hook` (hidden file task): `fish` and `little-snitch`
+just depend on their bootstrap hook task; `ai:orca` runs skills and plugins (Orca open), then imports
+`orca-settings.json` if it changed since this Mac was last in step with it (Orca closed; checksum in
+`~/.local/state/dots-orca/settings.sha256`). The plugins live in `conf.d/ai:orca/plugins/`; granting
+their access stays manual.
 
 Package upgrades: `mise bootstrap packages upgrade` only upgrades casks mise itself installed
 (it records a `.mise-cask.toml` receipt in the Caskroom); a cask still listed by Homebrew is skipped

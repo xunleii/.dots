@@ -1,0 +1,49 @@
+#!/bin/sh
+#MISE description="Post hook of dots:sync: Orca skills, plugins and settings"
+#MISE tools={gum="latest"}  # coloured output through scripts/ui.sh (plain text without it)
+#MISE hide=true
+#MISE raw=true
+#MISE quiet=true
+#
+# dots:orca:sync:post-hook -- picked up by the dots:*:sync:post-hook wildcard of dots:sync.
+#
+# Skills and plugins need Orca OPEN, the settings import needs it CLOSED: whatever cannot run is reported,
+# and the next sync does it. Settings are imported only when orca-settings.json changed since the last time
+# it was in step with this Mac (checksum in $XDG_STATE_HOME/dots-orca), so local tweaks not exported yet
+# are left alone. The import backs the Orca store up first.
+
+root="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
+. "$root/scripts/ui.sh"
+
+mise run --skip-tools dots:orca:skills || ui_warn "Orca skills not installed"
+mise run --skip-tools dots:orca:plugins || ui_warn "Orca plugins not loaded"
+
+json="$root/conf.d/ai:orca/orca-settings.json"
+settings="$root/conf.d/ai:orca/orca-settings.py"
+[ -f "$json" ] && [ -d "$HOME/Library/Application Support/orca" ] || exit 0
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/dots-orca/settings.sha256"
+sha=$(shasum -a 256 "$json" | cut -d' ' -f1)
+record() { mkdir -p "$(dirname "$state")" && echo "$sha" >"$state"; }
+
+ui_step "comparing the Orca settings with the repo"
+keys=$(python3 -I "$settings" check 2>/dev/null)
+case $? in
+    0) record; ui_ok "Orca already has the repo settings"; exit 0 ;;
+    1) ;;
+    *) ui_warn "could not read the Orca settings, see python3 $settings check"; exit 0 ;;
+esac
+
+differ="$(printf '%s\n' "$keys" | wc -l | tr -d ' ') Orca setting(s) differ: $(printf '%s' "$keys" | tr '\n' ' ')"
+if [ "$(cat "$state" 2>/dev/null)" = "$sha" ]; then
+    ui_warn "$differ"
+    ui_hint "changed on this Mac: mise run dots:orca:export to keep them, dots:orca:import to drop them"
+    exit 0
+fi
+
+python3 -I "$settings" import >/dev/null
+case $? in
+    0) record; ui_ok "Orca settings imported from the repo" ;;
+    3) ui_warn "$differ"; ui_hint "quit Orca and run mise run dots:sync from another terminal to import them" ;;
+    *) ui_warn "Orca settings not imported, see above" ;;
+esac

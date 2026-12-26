@@ -1,0 +1,8 @@
+#!/bin/sh
+#MISE description="Post hook of dots:sync: Little Snitch rule lists"
+#MISE depends=["dots:snitch:subscribe"]
+#MISE hide=true
+#MISE raw=true
+#MISE quiet=true
+
+# Picked up by the dots:*:sync:post-hook wildcard of dots:sync; the work is in dots:snitch:subscribe.
