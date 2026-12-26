@@ -1,0 +1,84 @@
+{
+  "manifestVersion": 2,
+  "id": "runs",
+  "name": "Runs",
+  "version": "0.5.0",
+  "description": "Runs d'orchestration (panneau) et page d'un run (.orca-runs : graphe, kanban, liste, timeline), détail des tâches.",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "tasks",
+        "title": "Runs",
+        "icon": {
+          "path": "M3 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M16 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M16 18.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M7.8 10.7 L16.2 6.8 M7.8 13.3 L16.2 17.2",
+          "mode": "stroke"
+        },
+        "entry": "src/tasks.html",
+        "ui": "html"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "page",
+        "title": "Run",
+        "extensions": [
+          ".orca-runs"
+        ],
+        "contentKind": "bytes",
+        "entry": "src/page.html",
+        "frame": "isolated",
+        "icon": "icons/run.png"
+      }
+    ],
+    "settings": [
+      {
+        "key": "refresh.seconds",
+        "title": "Actualisation (secondes)",
+        "description": "Intervalle entre deux collectes des runs. Chaque collecte appelle la CLI Orca pour chaque run.",
+        "type": "integer",
+        "default": 15,
+        "minimum": 2,
+        "maximum": 300
+      },
+      {
+        "key": "tokens.enabled",
+        "title": "Compter les tokens des workers",
+        "description": "Lit les sessions Claude de chaque worker, par SSH sur les serveurs appairés.",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "commands": [
+      {
+        "id": "open",
+        "title": "Runs : ouvrir le panneau"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "count",
+        "text": "Runs",
+        "icon": "activity",
+        "tooltip": "Runs : ouvrir le panneau",
+        "command": "open"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}

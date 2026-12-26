@@ -1,0 +1,107 @@
+/* Écran de configuration : champs et boutons au style Orca (--orca-input, --orca-border, --orca-ring, --orca-radius, --orca-accent).
+   Seuls les statuts (ok / avertissement) gardent une couleur propre, déclarée dans panel.css (--ok, --warn, --ko). */
+.cfg { padding: 12px; max-width: 520px; font-size: 12px; }
+.cfg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.cfg-head h2 { margin: 0; font-size: 13px; font-weight: 600; }
+
+.cfg-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.cfg-row { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; padding: 10px; border: 1px solid var(--orca-border, var(--line)); border-radius: var(--orca-radius, 8px); background: var(--surface); }
+.cfg-row-main { min-width: 0; }
+.cfg-row-title { font-weight: 600; overflow-wrap: anywhere; }
+.cfg-row-sub { color: var(--muted); overflow-wrap: anywhere; }
+.cfg-row-btns { display: flex; gap: 6px; flex-wrap: wrap; flex: none; }
+.cfg-tag { margin-left: 6px; font-weight: 400; font-size: 11px; color: var(--muted); }
+.cfg .ok { color: var(--ok); }
+.cfg .ko { color: var(--ko); }
+
+.cfg-form { display: grid; gap: 10px; }
+.cfg-field { display: grid; gap: 4px; }
+.cfg-field[hidden] { display: none; }
+.cfg-field > label { font-weight: 500; }
+.cfg-input { width: 100%; font: inherit; font-size: 12px; color: var(--text); padding: 5px 8px; min-height: 28px;
+  background: var(--orca-input, transparent); border: 1px solid var(--orca-border, var(--line)); border-radius: var(--orca-radius, 8px); }
+.cfg-input:focus-visible { outline: 2px solid var(--orca-ring, var(--focus)); outline-offset: 1px; }
+.cfg-input:disabled { opacity: .6; }
+
+.cfg-roles { display: flex; gap: 14px; flex-wrap: wrap; }
+.cfg-check { display: flex; align-items: center; gap: 6px; }
+.cfg-check input { accent-color: var(--orca-primary, currentColor); }
+.cfg-check input:focus-visible { outline: 2px solid var(--orca-ring, var(--focus)); outline-offset: 2px; }
+
+.cfg-hint { margin: 0; color: var(--muted); }
+.cfg-err { margin: 0; color: var(--ko); }
+.cfg-err[hidden], .cfg-msg[hidden] { display: none; }
+.cfg-msg { margin: 0; padding: 6px 8px; border-radius: var(--orca-radius, 8px); border: 1px solid var(--orca-border, var(--line)); overflow-wrap: anywhere; }
+.cfg-msg.ok { color: var(--ok); }
+.cfg-msg.ko { color: var(--ko); }
+.cfg-msg.warn { color: var(--warn); }
+
+.cfg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cfg-btn { display: inline-block; font: inherit; font-size: 12px; text-decoration: none; padding: 5px 12px; min-height: 28px; line-height: 1.4;
+  border-radius: var(--orca-radius, 8px); border: 1px solid var(--orca-border, var(--line));
+  background: var(--orca-accent, transparent); color: var(--text); cursor: pointer; }
+.cfg-btn:hover { background: color-mix(in srgb, var(--orca-foreground, currentColor) 14%, var(--orca-accent, transparent)); }
+.cfg-btn:focus-visible { outline: 2px solid var(--orca-ring, var(--focus)); outline-offset: 2px; }
+.cfg-btn:disabled { opacity: .6; cursor: progress; }
+.cfg-btn.primary { background: var(--orca-primary, var(--text)); color: var(--orca-primary-foreground, var(--page)); border-color: transparent; }
+.cfg-btn.primary:hover { background: color-mix(in srgb, var(--orca-primary, var(--text)) 88%, transparent); }
+.cfg-btn.danger { color: var(--ko); }
+
+/* --- Assistant d'ajout de connexion (T8b) : 280 à 360 px, sans défilement horizontal --- */
+.wz { min-width: 0; }
+.wz > *, .wz .cfg-form > * { min-width: 0; }
+.wz-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wz-step { color: var(--orca-muted-foreground, var(--muted)); font-size: 11px; margin-bottom: 4px; }
+.wz-step:focus-visible { outline: 2px solid var(--orca-ring, var(--focus)); outline-offset: 2px; }
+.wz-bar { display: flex; gap: 4px; margin-bottom: 12px; }
+.wz-bar span { flex: 1; height: 3px; border-radius: 2px; background: var(--orca-border, var(--line)); }
+.wz-bar span.on { background: var(--orca-primary, var(--text)); }
+.wz-lbl { font-weight: 500; }
+.wz [hidden] { display: none; }
+
+/* Choix exclusifs en segments (vrais radios masqués visuellement, présents pour le clavier et les lecteurs d'écran) */
+.wz-seg { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; border: 1px solid var(--orca-border, var(--line)); border-radius: var(--orca-radius, 8px); overflow: hidden; }
+.wz-seg label { position: relative; padding: 4px 12px; min-height: 26px; line-height: 1.5; cursor: pointer; color: var(--text); }
+.wz-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.wz-seg label:has(input:checked) { background: var(--orca-accent, var(--surface)); color: var(--orca-accent-foreground, var(--text)); font-weight: 600; }
+.wz-seg label:has(input:focus-visible) { outline: 2px solid var(--orca-ring, var(--focus)); outline-offset: -2px; }
+.wz-seg label:has(input:disabled) { opacity: .6; cursor: default; }
+
+.wz-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.wz-nav-r { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+
+/* Autocomplétion */
+.wz-combo { display: grid; gap: 4px; }
+.wz-combo > label { font-weight: 500; }
+.wz-inputwrap { position: relative; }
+.wz-inputwrap .wz-in { padding-right: 28px; }
+.wz-inputwrap .wz-ico { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--orca-muted-foreground, var(--muted)); }
+.wz-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; overflow-x: hidden;
+  background: var(--orca-popover, var(--surface)); color: var(--orca-popover-foreground, var(--text));
+  border: 1px solid var(--orca-border, var(--line)); border-radius: var(--orca-radius, 8px); }
+.wz-list[aria-busy="true"] { opacity: .6; }
+.wz-opt { padding: 6px 8px; cursor: pointer; min-width: 0; }
+.wz-opt[aria-selected="true"] { background: var(--orca-accent, var(--surface)); color: var(--orca-accent-foreground, var(--text)); box-shadow: inset 2px 0 0 var(--orca-primary, var(--text)); }
+.wz-opt-label { font-weight: 500; overflow-wrap: anywhere; }
+.wz-opt-hint { font-size: 11px; color: var(--orca-muted-foreground, var(--muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wz-opt[aria-selected="true"] .wz-opt-hint { color: inherit; opacity: .8; }
+.wz-note { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--orca-muted-foreground, var(--muted)); overflow-wrap: anywhere; }
+.wz-note:empty { display: none; }
+
+/* Jetons */
+.wz-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wz-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 2px 4px 2px 8px; font-size: 12px;
+  background: var(--orca-secondary, var(--surface)); color: var(--orca-secondary-foreground, var(--text)); border-radius: var(--orca-radius, 8px); }
+.wz-chip.flash { outline: 2px solid var(--orca-ring, var(--focus)); outline-offset: 2px; }
+.wz-chip-t { overflow-wrap: anywhere; min-width: 0; }
+.wz-unv { font-size: 11px; padding: 0 4px; border: 1px dashed var(--warn); border-radius: 4px; color: var(--warn); }
+.wz-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--orca-radius, 8px); background: transparent; color: inherit; cursor: pointer; }
+.wz-x:hover { background: color-mix(in srgb, var(--orca-foreground, currentColor) 14%, transparent); }
+.wz-x:focus-visible { outline: 2px solid var(--orca-ring, var(--focus)); outline-offset: 2px; }
+
+/* Récapitulatif */
+.wz-recap { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--orca-border, var(--line)); border-radius: var(--orca-radius, 8px); background: var(--surface); overflow-wrap: anywhere; }
+.wz-recap h3 { margin: 0 0 2px; font-size: 12px; font-weight: 600; }
+.wz-recap p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .wz *, .wz *::before, .wz *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

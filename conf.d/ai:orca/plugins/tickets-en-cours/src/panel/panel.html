@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickets en cours</title>
+<link rel="stylesheet" href="./panel.css">
+<link rel="stylesheet" href="./config.css">
+</head>
+<body>
+<section class="panel" id="main" aria-label="Tickets en cours">
+  <header class="head">
+    <div class="titles">
+      <h1 class="title">Tickets en cours</h1>
+      <p class="subtitle" id="subtitle"></p>
+    </div>
+    <div class="actions">
+      <button class="icon-btn filter-btn" id="filter-btn" type="button" aria-label="Filtrer les MR" title="Filtrer les MR (auteur, état)" aria-haspopup="menu" aria-expanded="false" aria-controls="fpop">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5L4 5Z"/></svg>
+        <span class="fcount" id="fcount"></span>
+      </button>
+      <button class="icon-btn" id="refresh" type="button" aria-label="Actualiser" title="Actualiser">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      </button>
+      <button class="icon-btn" id="settings" type="button" aria-label="Configurer les sources" title="Configurer les sources">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <div class="fpop" id="fpop" role="menu" aria-label="Filtrer les MR" hidden></div>
+  </header>
+  <div class="seg" role="tablist" aria-label="Vue">
+    <button class="tab" role="tab" type="button" aria-selected="true" data-tab="mine">Moi<span class="n" id="n-mine"></span></button>
+    <button class="tab" role="tab" type="button" aria-selected="false" data-tab="team">Équipe<span class="n" id="n-team"></span></button>
+  </div>
+  <div class="status-line" id="status-line" aria-live="polite" hidden></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer les tickets"></div>
+  <div class="list" id="list"></div>
+  <div class="foot"><span id="foot-count"></span><span class="bar" id="stagebar" hidden></span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</section>
+<div id="config-view" hidden></div>
+<script type="module" src="./panel.js"></script>
+</body>
+</html>

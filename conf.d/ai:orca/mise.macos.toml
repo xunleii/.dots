@@ -27,9 +27,13 @@
 # Agent skills: the post-dotfiles hook below installs the selected ones (list in mise-tasks/dots/orca/skills) with
 # `orca skills install`, so they always match the installed app; never vendored here.
 # Hooks run EVERY time, so the task is safe to repeat.
+# Plugins: mise-tasks/dots/orca/plugins loads the ones kept in plugins/ and installs the followed forks.
 [bootstrap.hooks.post-dotfiles]
 # --skip-tools: `mise run` would otherwise install every global tool first.
-run = ["mise run --skip-tools dots:orca:skills"]
+run = [
+  "mise run --skip-tools dots:orca:skills",
+  "mise run --skip-tools dots:orca:plugins",
+]
 
 # =============================================================================
 # Dotfiles
