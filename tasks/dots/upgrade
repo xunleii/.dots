@@ -14,18 +14,58 @@
 
 . "${MISE_CONFIG_DIR:-$HOME/.config/mise}/scripts/ui.sh"
 
-ui_title "mise tools (releases older than 48h only)"
-mise upgrade --interactive --minimum-release-age 2d "$@" || ui_warn "mise tools: skipped or failed"
+rc=0 tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
+snap() { mise ls --json 2>/dev/null | jq -r 'to_entries[] | .key as $k | .value[] | select(.active) | "\($k)@\(.version)"' | sort; }
 
-ui_title "brew packages"
-ui_step "looking for updates..."
-casks=$(mise bootstrap packages upgrade --dry-run -m brew-cask 2>&1 | sed -n 's|^install cask \([^/]*\)/.*|brew-cask:\1|p')
-leaves=$(brew leaves)
-formulae=$(brew outdated --formula --quiet 2>/dev/null | grep -Fx "$leaves" | sed 's/^/brew:/')
+# -- mise ---------------------------------------------------------------------------------------
+ui_title "── mise ──"
+# Releases younger than 2d are held back on purpose: mise reports them as WARN (rust even as an
+# error). Collect them in a dry-run, show them once as info, and silence the WARNs in the picker.
+mise upgrade --dry-run --minimum-release-age 2d "$@" >/dev/null 2>"$tmp/warn" || true
+held=$(sed -n \
+  -e 's|.*newer \(.*\) release \([^ ]*\) (released [^,]*, eligible \([^)]*\)).*|\1 \2 (eligible \3)|p' \
+  -e 's|.*Error getting latest version for \([^:]*\): .*newest being \([^ ]*\) (released \([^)]*\)).*|\1 \2 (released \3)|p' \
+  "$tmp/warn" | sed 's|^github:[^/]*/||')
+nheld=$(printf '%s' "$held" | grep -c .)
+[ "$nheld" -eq 0 ] || printf '%s\n' "$held" | while IFS= read -r l; do ui_hint "held back (< 2d): $l"; done
+snap >"$tmp/before"
+MISE_LOG_LEVEL=error mise upgrade --interactive --minimum-release-age 2d "$@" || { rc=1; ui_warn "mise tools: skipped or failed"; }
+nmise=$(snap | comm -13 "$tmp/before" - | grep -c .)
+
+# -- brew ---------------------------------------------------------------------------------------
+ui_title "── brew ──"
+casks=$(mise bootstrap packages upgrade --dry-run -m brew-cask 2>&1 | sed -n 's|^install cask \([^/]*\)/\(.*\)|brew-cask:\1  -> \2|p')
+# brew outdated: "name (old[, old]) < new", kept only for declared formulae (brew leaves)
+formulae=$(brew outdated --formula --verbose 2>/dev/null | awk -v leaves="$(brew leaves)" '
+  BEGIN { n = split(leaves, a, "\n"); for (i = 1; i <= n; i++) l[a[i]] = 1 }
+  l[$1] { v = $0; sub(/^[^(]*\(/, "", v); sub(/\) <.*/, "", v); print "brew:" $1 "  " v " -> " $NF }')
 list=$(printf '%s\n%s\n' "$formulae" "$casks" | sed '/^$/d')
-[ -n "$list" ] || { ui_ok "brew packages are up to date"; exit 0; }
+nbrew=0 ncask=0 nclean=0 caskdetail=""
+if [ -n "$list" ]; then
+  # same look as `mise upgrade --interactive`: ">" cursor, [•]/[ ] boxes, bold title
+  picked=$(printf '%s\n' "$list" | gum choose --no-limit --height 20 --cursor "> " --show-help \
+    --cursor-prefix "[ ] " --selected-prefix "[•] " --unselected-prefix "[ ] " \
+    --header "Select packages to upgrade" --header.bold --header.foreground "" \
+    --cursor.foreground 5 --selected.foreground 5) || ui_fail "aborted"
+  if [ -n "$picked" ]; then
+    # first column is the manager:package id
+    start=$(date +%s)
+    # output goes to a file: no progress bar, and caveats (cmake-docs, coreutils "g" prefix...) are dropped
+    # ponytail: caveats are hidden always, not only after the first install
+    # shellcheck disable=SC2046
+    mise bootstrap packages upgrade --yes $(printf '%s\n' "$picked" | awk '{print $1}') >"$tmp/brew" 2>&1 || rc=1
+    awk '/ caveats$/ { skip = 1; next } skip && /^  / { next } { skip = 0 } /^mise brew(-cask)?: (removed|upgraded)|WARN|[Ee]rror/' "$tmp/brew"
+    ui_hint "$(($(date +%s) - start))s"
+    nbrew=$(printf '%s\n' "$picked" | grep -c '^brew:')
+    ncask=$(printf '%s\n' "$picked" | grep -c '^brew-cask:')
+    nclean=$(grep -c '^mise brew: removed superseded' "$tmp/brew")
+    caskdetail=$(printf '%s\n' "$picked" | sed -n 's|^brew-cask:\([^ ]*\)  *-> \(.*\)|\1 → \2|p' | paste -sd, - | sed 's/,/, /g')
+  fi
+fi
 
-picked=$(printf '%s\n' "$list" | gum choose --no-limit --height 20 --header "Packages to upgrade (space selects, enter confirms)") || ui_fail "aborted"
-[ -n "$picked" ] || { ui_ok "nothing selected"; exit 0; }
-# shellcheck disable=SC2086
-mise bootstrap packages upgrade --yes $picked
+# -- recap --------------------------------------------------------------------------------------
+ui_title "── recap ──"
+ui_ok "mise   $nmise mis à jour · $nheld retenus (âge < 2d)"
+ui_ok "brew   $nbrew mis à jour · $nclean anciennes versions nettoyées"
+ui_ok "cask   ${caskdetail:-aucun}"
+exit "$rc"
