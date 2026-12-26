@@ -11,6 +11,8 @@
   "defaultTuiAgent": "claude",
   "diffCollapseUnchangedRegions": false,
   "diffDefaultView": "inline",
+  "diffFileEncoding": "utf8",
+  "diffGuessFileEncoding": true,
   "diffShowWhitespace": false,
   "diffWordWrap": false,
   "editorAutoSave": true,
@@ -18,26 +20,35 @@
   "editorEndOfLine": "auto",
   "editorFontFamily": "",
   "editorFormatOnSave": false,
+  "editorHighlightAmbiguousCharacters": true,
   "editorInlineBlame": false,
   "editorInsertFinalNewline": false,
   "editorMinimapEnabled": false,
   "editorPreviewTabsEnabled": true,
+  "editorRemoteJsonSchemas": true,
   "editorThemeDark": null,
   "editorThemeLight": null,
   "editorWordWrap": true,
   "experimentalActivity": false,
+  "experimentalActivityCenter": true,
+  "experimentalAgentDashboardEverEnabled": false,
   "experimentalAgentHibernation": false,
+  "experimentalAppRail": true,
+  "experimentalBunAotRuntime": false,
   "experimentalEphemeralVms": false,
   "experimentalMobile": false,
   "experimentalNewWorktreeCardStyle": true,
   "experimentalOrchestrationPanel": false,
   "experimentalPet": false,
-  "experimentalTerminalAttention": false,
+  "experimentalSharedCodexServers": false,
+  "experimentalSlackQuestionCards": false,
+  "experimentalThreadsView": true,
+  "experimentalWorktreeCardV2": false,
   "floatingTerminalCwd": "~/.orca/floating",
   "floatingTerminalEnabled": true,
-  "floatingTerminalTriggerLocation": "floating-button",
-  "keepComputerAwakeWhileAgentsRun": false,
-  "leftSidebarAppearanceMode": "default",
+  "floatingTerminalTriggerLocation": "status-bar",
+  "keepComputerAwakeWhileAgentsRun": true,
+  "leftSidebarAppearanceMode": "tinted",
   "leftSidebarTintColor": "#18181b",
   "leftSidebarTintOpacity": 0.08,
   "markdownDefaultViewMode": "rich",
@@ -46,13 +57,23 @@
   "nativeChatAppearance": {
     "width": "full"
   },
-  "nativeChatAutoContinueAfterUsageLimit": false,
+  "nativeChatAutoContinueAfterUsageLimit": true,
+  "nativeChatBackgroundCompaction": false,
+  "nativeChatClaudeArtifactTool": false,
+  "nativeChatComposerDetails": true,
+  "nativeChatContinueInTerminalButton": true,
+  "nativeChatIdleCompaction": true,
   "nativeChatIdleStopMinutes": 30,
   "nativeChatInheritShellEnvironment": true,
   "nativeChatInlineVisuals": true,
   "nativeChatLinkPreviews": true,
+  "nativeChatMarkNewMessages": true,
   "nativeChatOpenedPullRequests": true,
   "nativeChatPermissionMode": "ask",
+  "nativeChatPromptSuggestionPredictor": {
+    "mode": "auto"
+  },
+  "nativeChatPromptSuggestionsFallback": false,
   "nativeChatQueueFollowUps": true,
   "nativeChatResumeWorkOnRestart": true,
   "nativeChatScrollToLatestOnSend": true,
@@ -63,47 +84,56 @@
     "agentNeedsInput": true,
     "terminalBell": true,
     "suppressWhenFocused": true,
-    "customSoundId": "system",
+    "customSoundId": "two-tone",
     "customSoundPath": null,
     "customSoundVolume": 100,
     "mutedNotificationSourceIds": [],
-    "notifyHiddenWorkspaces": false
+    "notifyHiddenWorkspaces": false,
+    "dockUnreadBadge": false
   },
   "openLinksInApp": false,
   "openLinksInAppInBackground": false,
   "openLinksInAppModifierInverts": false,
+  "openLinksInAppPlacement": "split",
   "pluginAppTheme": null,
-  "pluginAppThemeDark": "plugin:stablyai.orca-vscode-default-themes/vs-code-dark",
-  "pluginAppThemeLight": "plugin:stablyai.orca-vscode-default-themes/vs-code-light",
+  "pluginAppThemeDark": "plugin:stablyai.orca-ayu-theme/ayu-dark",
+  "pluginAppThemeLight": "plugin:stablyai.orca-github-vscode-theme/github-light-default",
   "pluginIconTheme": "plugin:stablyai.orca-minimal-icons/minimal",
   "prAutoRefresh": "default",
   "reduceVisualEffects": false,
   "rightSidebarOpenByDefault": true,
   "showArtifactsButton": false,
   "showAutomationsButton": true,
+  "showBotsSection": true,
   "showGitIgnoredFiles": true,
   "showMenuBarIcon": true,
   "showMobileButton": false,
-  "showPinnedWorktreesInGroups": false,
-  "showSkillsButton": false,
+  "showPinnedWorktreesInGroups": true,
+  "showPluginsButton": true,
+  "showSkillsButton": true,
   "showTasksButton": true,
+  "showThreadsSection": true,
   "showTitlebarAppName": true,
+  "skipClaudeRateLimitResetConfirm": false,
   "skipCloseTerminalWithRunningProcessConfirm": false,
   "skipCodexRateLimitResetConfirm": false,
   "skipDeleteArtifactConfirm": false,
   "skipDeleteAutomationConfirm": false,
-  "skipDeleteWorktreeConfirm": false,
+  "skipDeleteChatConfirm": false,
+  "skipDeleteWorktreeConfirm": true,
   "sourceControlAi": {
     "enabled": true,
     "actions": {
       "commitMessage": {
-        "commandInputTemplate": "{basePrompt}"
+        "commandInputTemplate": "{basePrompt}",
+        "agentArgs": ""
       },
       "pullRequest": {
         "commandInputTemplate": "{basePrompt}"
       },
       "branchName": {
-        "commandInputTemplate": "{basePrompt}"
+        "commandInputTemplate": "{basePrompt}",
+        "agentArgs": ""
       },
       "conversationName": {
         "commandInputTemplate": "{basePrompt}"
@@ -130,1064 +160,6 @@
     "agentId": null,
     "selectedModelByAgent": {},
     "selectedModelByAgentByHost": {},
-    "discoveredModelsByAgent": {
-      "claude": [
-        {
-          "id": "claude-opus-5-5",
-          "label": "Claude Opus 5.5",
-          "description": "For complex work and everyday tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsFastMode": true,
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-sonnet-5-5",
-          "label": "Claude Sonnet 5.5",
-          "description": "Most efficient for simpler tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-fable-5-2",
-          "label": "Claude Fable 5.2",
-          "description": "For your toughest challenges",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsFastMode": true,
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-haiku-5-5",
-          "label": "Claude Haiku 5.5",
-          "description": "Fastest for quick answers",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-fable-5-1",
-          "label": "Fable 5.1",
-          "description": "Most capable for your hardest and longest-running tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-haiku-4-5-20251001",
-          "label": "Haiku 4.5",
-          "description": "Fastest for quick answers"
-        },
-        {
-          "id": "claude-sonnet-5",
-          "label": "Sonnet 5",
-          "description": "Efficient for routine tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-opus-5",
-          "label": "Opus 5",
-          "description": "Best for everyday, complex tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsFastMode": true,
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-fable-5",
-          "label": "Fable 5",
-          "description": "Most capable for your hardest and longest-running tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-opus-4-8",
-          "label": "Opus 4.8",
-          "description": "Best for everyday, complex tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsFastMode": true,
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-opus-4-7",
-          "label": "Opus 4.7",
-          "description": "Best for everyday, complex tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-opus-4-6",
-          "label": "Opus 4.6",
-          "description": "Best for everyday, complex tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-sonnet-4-6",
-          "label": "Sonnet 4.6",
-          "description": "Efficient for routine tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-mythos-5-2",
-          "label": "Mythos 5.2",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsFastMode": true,
-          "supportsAutoMode": true
-        },
-        {
-          "id": "claude-mythos-5-1",
-          "label": "Mythos 5.1",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "opus",
-          "label": "Opus 5.5",
-          "description": "For complex work and everyday tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsFastMode": true,
-          "supportsAutoMode": true
-        },
-        {
-          "id": "sonnet",
-          "label": "Sonnet 5.5",
-          "description": "Most efficient for simpler tasks",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        },
-        {
-          "id": "fable",
-          "label": "Fable 5.2",
-          "description": "For your toughest challenges",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsFastMode": true,
-          "supportsAutoMode": true
-        },
-        {
-          "id": "haiku",
-          "label": "Haiku 5.5",
-          "description": "Fastest for quick answers",
-          "thinkingLevels": [
-            {
-              "id": "low",
-              "label": "Low"
-            },
-            {
-              "id": "medium",
-              "label": "Medium"
-            },
-            {
-              "id": "high",
-              "label": "High"
-            },
-            {
-              "id": "xhigh",
-              "label": "Extra High"
-            },
-            {
-              "id": "max",
-              "label": "Max"
-            }
-          ],
-          "defaultThinkingLevel": "low",
-          "supportsAutoMode": true
-        }
-      ]
-    },
-    "discoveredModelsByAgentByHost": {
-      "local": {
-        "claude": [
-          {
-            "id": "claude-opus-5-5",
-            "label": "Claude Opus 5.5",
-            "description": "For complex work and everyday tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsFastMode": true,
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-sonnet-5-5",
-            "label": "Claude Sonnet 5.5",
-            "description": "Most efficient for simpler tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-fable-5-2",
-            "label": "Claude Fable 5.2",
-            "description": "For your toughest challenges",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsFastMode": true,
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-haiku-5-5",
-            "label": "Claude Haiku 5.5",
-            "description": "Fastest for quick answers",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-fable-5-1",
-            "label": "Fable 5.1",
-            "description": "Most capable for your hardest and longest-running tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-haiku-4-5-20251001",
-            "label": "Haiku 4.5",
-            "description": "Fastest for quick answers"
-          },
-          {
-            "id": "claude-sonnet-5",
-            "label": "Sonnet 5",
-            "description": "Efficient for routine tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-opus-5",
-            "label": "Opus 5",
-            "description": "Best for everyday, complex tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsFastMode": true,
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-fable-5",
-            "label": "Fable 5",
-            "description": "Most capable for your hardest and longest-running tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-opus-4-8",
-            "label": "Opus 4.8",
-            "description": "Best for everyday, complex tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsFastMode": true,
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-opus-4-7",
-            "label": "Opus 4.7",
-            "description": "Best for everyday, complex tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-opus-4-6",
-            "label": "Opus 4.6",
-            "description": "Best for everyday, complex tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-sonnet-4-6",
-            "label": "Sonnet 4.6",
-            "description": "Efficient for routine tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-mythos-5-2",
-            "label": "Mythos 5.2",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsFastMode": true,
-            "supportsAutoMode": true
-          },
-          {
-            "id": "claude-mythos-5-1",
-            "label": "Mythos 5.1",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "opus",
-            "label": "Opus 5.5",
-            "description": "For complex work and everyday tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsFastMode": true,
-            "supportsAutoMode": true
-          },
-          {
-            "id": "sonnet",
-            "label": "Sonnet 5.5",
-            "description": "Most efficient for simpler tasks",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          },
-          {
-            "id": "fable",
-            "label": "Fable 5.2",
-            "description": "For your toughest challenges",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsFastMode": true,
-            "supportsAutoMode": true
-          },
-          {
-            "id": "haiku",
-            "label": "Haiku 5.5",
-            "description": "Fastest for quick answers",
-            "thinkingLevels": [
-              {
-                "id": "low",
-                "label": "Low"
-              },
-              {
-                "id": "medium",
-                "label": "Medium"
-              },
-              {
-                "id": "high",
-                "label": "High"
-              },
-              {
-                "id": "xhigh",
-                "label": "Extra High"
-              },
-              {
-                "id": "max",
-                "label": "Max"
-              }
-            ],
-            "defaultThinkingLevel": "low",
-            "supportsAutoMode": true
-          }
-        ]
-      }
-    },
     "selectedThinkingByModel": {},
     "customAgentCommand": "",
     "instructionsByOperation": {
@@ -1202,10 +174,27 @@
       "openAfterCreate": false
     },
     "launchActionDefaults": {},
-    "modelOverridesByOperation": {}
+    "modelOverridesByOperation": {
+      "branchName": {
+        "selectedModelByAgent": {
+          "claude": "claude-haiku-5-5"
+        },
+        "selectedThinkingByModel": {
+          "claude-haiku-5-5": "high"
+        }
+      },
+      "commitMessage": {
+        "selectedModelByAgent": {
+          "claude": "claude-haiku-5-5"
+        },
+        "selectedThinkingByModel": {
+          "claude-haiku-5-5": "high"
+        }
+      }
+    }
   },
   "sourceControlCompareAgainstUpstream": false,
-  "sourceControlGroupOrder": "changes-first",
+  "sourceControlGroupOrder": "staged-first",
   "sourceControlViewMode": "list",
   "tabAutoGenerateTitle": false,
   "terminalActivePaneOpacity": 1,
@@ -1271,18 +260,17 @@
   "terminalMacOptionAsAlt": "left",
   "terminalMouseHideWhileTyping": false,
   "terminalPaneOpacityTransitionMs": 140,
-  "terminalQuickCommands": [],
   "terminalRightClickToPaste": false,
   "terminalScopeHistoryByWorktree": true,
   "terminalScrollOnUserInput": true,
   "terminalScrollSensitivity": 1.15,
   "terminalScrollbackRows": 5000,
   "terminalShortcutPolicy": "orca-first",
-  "terminalThemeDark": "",
+  "terminalThemeDark": "plugin:stablyai.orca-ayu-theme/ayu-mirage",
   "terminalThemeLight": "plugin:stablyai.orca-github-vscode-theme/github-light-default",
   "terminalTuiScrollSensitivity": 1,
   "terminalUrlMiddleClickBehavior": "open",
-  "terminalUseSeparateLightTheme": true,
+  "terminalUseSeparateLightTheme": false,
   "theme": "dark",
   "uiLanguage": "system",
   "windowBackgroundBlur": true,

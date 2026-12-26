@@ -1,5 +1,5 @@
 #!/bin/sh
-#MISE description="Load the Orca plugins kept in these dotfiles and install the followed forks"
+#MISE description="Load the Orca plugins kept in these dotfiles, install the followed forks and themes"
 #MISE tools={gum="latest"}  # coloured output through scripts/ui.sh (plain text without it)
 #MISE raw=true
 #MISE quiet=true
@@ -9,13 +9,16 @@
 # Runs as the post-dotfiles hook (conf.d/ai:orca/mise.macos.toml) and by hand: mise run dots:orca:plugins
 #
 # Own plugins live in conf.d/ai:orca/plugins/ and are loaded as development folders, so a `git pull` is the
-# update. Forks are installed from GitHub once; update them with `orca plugin update --all`.
+# update. Forks and themes are installed once; update them with `orca plugin update --all`. THEMES are the
+# ones orca-settings.json points at or that are kept at hand; BUNDLED ones ship with Orca, disabled.
 # Granting access stays manual: Orca prints the `--approve` command to run. Safe to repeat.
 
 config="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
 . "$config/scripts/ui.sh"
 
 FORKS="agent-monitor-mimamori:xunleii.agent-monitor-mimamori agent-report-umlando:xunleii.umlando"
+THEMES="stablyai.orca-ayu-theme stablyai.orca-midnight-theme stablyai.orca-minimal-icons stablyai.orca-one-dark-pro-theme"
+BUNDLED="stablyai.orca-github-vscode-theme"
 orca=/Applications/Orca.app/Contents/Resources/bin/orca
 
 [ -x "$orca" ] || { ui_hint "Orca not installed yet, plugins skipped (run mise run dots:orca:plugins later)"; exit 0; }
@@ -30,4 +33,14 @@ for fork in $FORKS; do
     case $installed in *"\"${fork#*:}\""*) continue ;; esac
     ui_step "installing xunleii/${fork%:*}"
     "$orca" plugin install "xunleii/${fork%:*}" || ui_hint "not installed: see the message above"
+done
+
+for theme in $THEMES; do
+    case $installed in *"\"$theme\""*) continue ;; esac
+    ui_step "installing $theme"
+    "$orca" plugin install "$theme" || ui_hint "not installed: see the message above"
+done
+
+for theme in $BUNDLED; do
+    "$orca" plugin enable "$theme" >/dev/null || ui_hint "$theme not enabled: run orca plugin enable $theme"
 done
