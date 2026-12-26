@@ -4,6 +4,7 @@
     orca-settings.py export   DB -> JSON (portable keys only, see portable())
     orca-settings.py check    print the JSON keys whose value differs in the DB (exit 1 if any)
     orca-settings.py import   JSON -> DB (Orca must be closed; DB backed up first)
+    orca-settings.py selftest assert-based checks of the filtering
 
 Exit codes: 0 ok / in sync, 1 differs (check), 2 missing DB or JSON, 3 Orca is running (import).
 Stdout: one key per line (changed or exported keys); errors on stderr. The tasks dots:orca:export,
@@ -46,8 +47,19 @@ INCLUDE = re.compile(
 )
 EXCLUDE = re.compile(
     r"Migrated|Defaulted|Seed|Windows|Wsl|Authority|Prompted|TrustedCwds|terminalHidden|ViewParking"
-    r"|terminalPluginPalettes|nativeChat(ShellEnvironmentVariables|SessionOptions)"
+    r"|terminalPluginPalettes|nativeChat(ShellEnvironmentVariables|SessionOptions|Providers)"
+    r"|^terminalQuickCommands$"  # free-form commands, may carry a token
 )
+
+
+# Per-machine caches nested inside an otherwise portable key: never exported, kept as is on import.
+NESTED_CACHES = {"sourceControlAi": re.compile(r"^discoveredModels")}
+# Last line of defence before a public repo: refuse to export anything that looks like a credential.
+SECRET_VALUE = re.compile(
+    r"(gh[pousr]_|github_pat_|glpat-|xox[abprs]-|AKIA|ATATT|\bsk-[A-Za-z0-9_-]{16}|eyJ[A-Za-z0-9_-]{10,}\.|Bearer\s+\S{12}"
+    r"|://[^/\s:@]+:[^/\s@]+@|BEGIN [A-Z ]*PRIVATE KEY)"
+)
+SECRET_KEY = re.compile(r"(api[_-]?key|token|secret|passw(or)?d)$", re.I)
 
 
 def portable(key):
@@ -80,13 +92,45 @@ def db_settings(db):
 HOME = str(Path.home())
 
 
+def deep(v, f):
+    """Apply f to every string, at any depth."""
+    if isinstance(v, dict):
+        return {k: deep(x, f) for k, x in v.items()}
+    if isinstance(v, list):
+        return [deep(x, f) for x in v]
+    return f(v) if isinstance(v, str) else v
+
+
 def to_repo(v):
     """Home-relative paths go to the repo as ~/..., so one JSON fits every machine."""
-    return "~" + v[len(HOME):] if isinstance(v, str) and (v == HOME or v.startswith(HOME + "/")) else v
+    return deep(v, lambda s: "~" + s[len(HOME):] if s == HOME or s.startswith(HOME + "/") else s)
 
 
 def from_repo(v):
-    return HOME + v[1:] if isinstance(v, str) and (v == "~" or v.startswith("~/")) else v
+    return deep(v, lambda s: HOME + s[1:] if s == "~" or s.startswith("~/") else s)
+
+
+def strip_caches(key, v):
+    rx = NESTED_CACHES.get(key)
+    return {k: x for k, x in v.items() if not rx.match(k)} if rx and isinstance(v, dict) else v
+
+
+def merged(key, current, wanted):
+    """Value to store: the repo's, plus this machine's caches."""
+    if key in NESTED_CACHES and isinstance(current, dict) and isinstance(wanted, dict):
+        return {**current, **wanted}
+    return wanted
+
+
+def secrets_in(v, path):
+    """Paths of the values that look like credentials (never the values themselves)."""
+    if isinstance(v, dict):
+        return [p for k, x in v.items() for p in secrets_in(x, f"{path}.{k}" if path else k)]
+    if isinstance(v, list):
+        return [p for i, x in enumerate(v) for p in secrets_in(x, f"{path}[{i}]")]
+    if isinstance(v, str) and v and (SECRET_VALUE.search(v) or SECRET_KEY.search(path)):
+        return [path]
+    return []
 
 
 def repo_settings():
@@ -96,7 +140,7 @@ def repo_settings():
 
 
 def diff(db_values, wanted):
-    return [k for k, v in wanted.items() if db_values.get(k, object()) != v]
+    return [k for k, v in wanted.items() if k not in db_values or merged(k, db_values[k], v) != db_values[k]]
 
 
 def orca_running():
@@ -108,9 +152,21 @@ def orca_running():
 
 def export():
     values = db_settings(connect(readonly=True))
-    out = {k: to_repo(values[k]) for k in sorted(values) if portable(k)}
+    out = {k: to_repo(strip_caches(k, values[k])) for k in sorted(values) if portable(k)}
+    found = secrets_in(out, "")
+    if found:
+        die("export refused, these settings look like credentials: " + ", ".join(found))
     JSON_PATH.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print("\n".join(out))
+
+
+def selftest():
+    cache = {"discoveredModelsByAgent": {"claude": []}, "enabled": True}
+    assert strip_caches("sourceControlAi", cache) == {"enabled": True}
+    assert not diff({"sourceControlAi": cache}, {"sourceControlAi": {"enabled": True}})
+    assert to_repo({"a": [HOME + "/x"]}) == {"a": ["~/x"]} and from_repo({"a": ["~/x"]}) == {"a": [HOME + "/x"]}
+    assert secrets_in({"a": [{"b": "glpat-" + "x" * 20}], "apiKey": "v", "skipToken": False}, "") == ["a[0].b", "apiKey"]
+    assert not portable("terminalQuickCommands") and not portable("nativeChatProviders")
 
 
 def check():
@@ -132,7 +188,7 @@ def do_import():
     backup = BACKUP_DIR / f"profile-state-{PROFILE}-{time.strftime('%Y%m%d-%H%M%S')}.db"
     with sqlite3.connect(backup) as dst:
         db.backup(dst)
-    values.update(wanted)
+    values.update({k: merged(k, values.get(k), v) for k, v in wanted.items()})
     payload = json.dumps(values, separators=(",", ":"), ensure_ascii=False)
     with db:  # one transaction: document + store revision move together
         rev = int(db.execute("select value from profile_state_meta where key='revision'").fetchone()[0]) + 1
@@ -149,4 +205,4 @@ def do_import():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"export": export, "check": check, "import": do_import}.get(cmd, lambda: die(__doc__))()
+    {"export": export, "check": check, "import": do_import, "selftest": selftest}.get(cmd, lambda: die(__doc__))()
